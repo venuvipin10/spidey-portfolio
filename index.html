@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vipin M — Python &amp; Full Stack Developer</title>
+  <style>
+    :root{--bg:#000;--red:#e62429;--text:#fff;--muted:#cbd5e1}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+    .container{width:100%;max-width:1050px;margin:0 auto;padding:0 20px}
+
+    /* TOP ORIGIN-OS LIQUID GLASS SLIDING NAVBAR (7 RESPONSIVE TABS) */
+    .glass-dock-wrap{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(96vw,680px);z-index:1000}
+    .glass-dock{position:relative;display:flex;align-items:center;padding:4px;border-radius:999px;background:rgba(20,20,24,0.78);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,0.22);box-shadow:0 12px 32px rgba(0,0,0,0.85),inset 0 1px 0 rgba(255,255,255,0.3)}
+    .nav-glider{position:absolute;top:4px;left:4px;width:calc((100% - 8px)/7);height:calc(100% - 8px);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,0.3),rgba(230,36,41,0.55));border:1px solid rgba(255,255,255,0.45);box-shadow:0 4px 16px rgba(230,36,41,0.45),inset 0 1px 1px rgba(255,255,255,0.6);transition:transform 0.42s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none;z-index:1}
+    .dock-item{position:relative;z-index:2;width:calc(100%/7);text-align:center;text-decoration:none;color:rgba(255,255,255,0.72);font-size:clamp(0.58rem,2.3vw,0.84rem);font-weight:600;padding:9px 1px;border-radius:999px;transition:color 0.25s;white-space:nowrap}
+    .dock-item.active{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,0.75)}
+
+    /* CRAWLING SPIDER INTRO */
+    .spider-crawl{position:fixed;top:0;left:0;width:58px;height:58px;z-index:1100;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(230,36,41,0.65));animation:crawlPath 3.2s cubic-bezier(0.25,0.1,0.25,1) forwards,legWiggle 0.16s ease-in-out 20 alternate}
+    .spider-crawl svg{width:100%;height:100%;display:block}
+    @keyframes crawlPath{0%{transform:translate(-70px,78vh) rotate(52deg) scale(0.95);opacity:0}12%{opacity:1}45%{transform:translate(38vw,44vh) rotate(42deg) scale(1.05);opacity:1}80%{transform:translate(78vw,18vh) rotate(35deg) scale(1);opacity:1}100%{transform:translate(108vw,6vh) rotate(30deg) scale(0.9);opacity:0}}
+    @keyframes legWiggle{0%{margin-top:-2px}100%{margin-top:2px}}
+
+    /* HERO (FIRST IMAGE: web.jpg) */
+    .hero{position:relative;min-height:100svh;background:linear-gradient(to bottom,rgba(0,0,0,0.2),rgba(0,0,0,0.9)),url('images/web.jpg') center bottom/cover no-repeat;display:flex;align-items:flex-start;padding-top:clamp(92px,15vh,145px);padding-bottom:40px}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(230,36,41,0.15);border:1px solid rgba(230,36,41,0.45);color:#ff4d52;font-weight:700;font-size:0.78rem;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px}
+    .hero-badge img{width:22px;height:15px;object-fit:cover;border-radius:3px}
+    .hero h1{font-size:clamp(2.3rem,7.5vw,4.4rem);font-weight:800;line-height:1.08;text-transform:uppercase;text-shadow:0 4px 24px rgba(230,36,41,0.75)}
+    .hero p{margin-top:14px;color:var(--muted);font-size:clamp(0.96rem,2.2vw,1.15rem);max-width:560px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .btn{display:inline-block;padding:12px 22px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:0.9rem;border-radius:12px;box-shadow:0 6px 20px rgba(230,36,41,0.45)}
+    .btn-glass{background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.22)}
+
+    /* SECTIONS & CARDS */
+    .sec-block{padding:50px 0}
+    .section-title{font-size:clamp(1.35rem,3vw,1.9rem);margin-bottom:22px;border-left:4px solid var(--red);padding-left:12px;text-transform:uppercase}
+    .grid-2,.grid-3{display:grid;grid-template-columns:1fr;gap:20px}
+    @media(min-width:768px){.grid-2{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(3,1fr)}}
+    .tilt-card{background:linear-gradient(180deg,rgba(22,22,26,0.92),rgba(10,10,12,0.96));border:1px solid rgba(255,255,255,0.12);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,0.7),0 0 20px rgba(230,36,41,0.12);display:flex;flex-direction:column}
+    .tilt-card img{width:100%;height:200px;object-fit:cover;object-position:center top;display:block}
+    .card-body{padding:20px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .card-body h3{color:#ff4449;font-size:1.12rem;margin-bottom:6px}
+    .card-body p{color:var(--muted);font-size:0.9rem;margin-bottom:12px}
+    .edu-tag{display:inline-block;font-size:0.72rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#ff4d52;background:rgba(230,36,41,0.14);border:1px solid rgba(230,36,41,0.35);padding:3px 10px;border-radius:999px;margin-bottom:10px;width:fit-content}
+    .cert-card{background:linear-gradient(135deg,rgba(26,26,32,0.92),rgba(12,12,15,0.96));border:1px solid rgba(230,36,41,0.35);border-radius:16px;padding:20px;display:flex;align-items:flex-start;gap:14px;box-shadow:0 10px 28px rgba(0,0,0,0.65)}
+    .cert-icon{width:44px;height:44px;min-width:44px;border-radius:12px;background:rgba(230,36,41,0.18);border:1px solid rgba(230,36,41,0.45);display:flex;align-items:center;justify-content:center;color:#ff4d52}
+    .cert-icon svg{width:22px;height:22px;fill:currentColor}
+    .cert-info h3{color:#fff;font-size:1.05rem;margin-bottom:4px}
+    .cert-info p{color:var(--muted);font-size:0.86rem;margin:0}
+    .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+    .mini-tag{font-size:0.74rem;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,0.08);color:#e2e8f0}
+    .card-link{color:#fff;text-decoration:none;font-weight:700;font-size:0.88rem;border-bottom:2px solid var(--red);width:fit-content;padding-bottom:2px}
+    .skills-wrap{display:flex;flex-wrap:wrap;gap:9px}
+    .skill-pill{background:rgba(230,36,41,0.14);border:1px solid rgba(230,36,41,0.45);color:#f8fafc;padding:7px 13px;border-radius:999px;font-size:0.83rem;font-weight:600}
+
+    /* FOOTER & CIRCULAR GLASS ICONS (CONNECT IMAGE: letsconnect.jpg) */
+    .footer-sec{min-height:55vh;background:linear-gradient(to top,rgba(0,0,0,0.96) 15%,rgba(0,0,0,0.45) 100%),url('images/letsconnect.jpg') center center/cover no-repeat;display:flex;align-items:flex-end;padding:50px 0 40px;margin-top:20px}
+    .footer-box{width:100%;text-align:center}
+    .footer-box h2{font-size:clamp(1.5rem,3.5vw,2rem);text-transform:uppercase}
+    .footer-box p{color:var(--muted);max-width:480px;margin:10px auto 22px;font-size:0.94rem}
+    .icon-dock{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,22px);margin-bottom:24px}
+    .icon-btn{width:clamp(50px,13vw,58px);height:clamp(50px,13vw,58px);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.25);color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,0.65),inset 0 1px 0 rgba(255,255,255,0.3);transition:transform 0.25s ease}
+    .icon-btn svg{width:24px;height:24px;fill:currentColor}
+    .icon-btn.primary{background:var(--red);border-color:rgba(255,255,255,0.4);box-shadow:0 8px 24px rgba(230,36,41,0.55)}
+    .icon-btn:active{transform:scale(0.92)}
+    .copyright{font-size:0.8rem;color:#94a3b8}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const L = String.fromCharCode(60);
+    const G = String.fromCharCode(62);
+    const SL = String.fromCharCode(47);
+    const E = (t, a, c) => L + t + (a ? ' ' + a : '') + G + (c || '') + L + SL + t + G;
+    const I = (a) => L + 'img ' + a + ' ' + SL + G;
+    const WA = 'https:' + SL + SL + 'wa.me' + SL + '916282904310?text=Hi%20Vipin,%20I%20saw%20your%20portfolio!';
+
+    const spiderSvg = L+'svg viewBox="0 0 64 64"'+G+
+      L+'ellipse cx="32" cy="36" rx="8" ry="11" fill="#0a0a0c" stroke="#e62429" stroke-width="2"'+SL+G+
+      L+'circle cx="32" cy="21" r="5.5" fill="#0a0a0c" stroke="#e62429" stroke-width="2"'+SL+G+
+      L+'path d="M27 25 L12 12 L6 18 M26 30 L9 26 L4 34 M26 35 L9 41 L5 50 M28 41 L14 54 L11 61 M37 25 L52 12 L58 18 M38 30 L55 26 L60 34 M38 35 L55 41 L59 50 M36 41 L50 54 L53 61" fill="none" stroke="#e62429" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'+SL+G+
+      L+'path d="M32 30 L30 36 L32 42 L34 36 Z" fill="#e62429"'+SL+G+
+      L+SL+'svg'+G;
+
+    const spideyCrawl = E('div', 'class="spider-crawl"', spiderSvg);
+
+    const nav = E('div', 'class="glass-dock-wrap"', E('div', 'class="glass-dock"',
+      E('div', 'class="nav-glider" id="navGlider"', '') +
+      E('a', 'href="#home" class="dock-item active" onclick="slide(0,this)"', 'Home') +
+      E('a', 'href="#about" class="dock-item" onclick="slide(1,this)"', 'About') +
+      E('a', 'href="#skills" class="dock-item" onclick="slide(2,this)"', 'Skills') +
+      E('a', 'href="#education" class="dock-item" onclick="slide(3,this)"', 'Education') +
+      E('a', 'href="#projects" class="dock-item" onclick="slide(4,this)"', 'Projects') +
+      E('a', 'href="#certs" class="dock-item" onclick="slide(5,this)"', 'Certs') +
+      E('a', 'href="#contact" class="dock-item" onclick="slide(6,this)"', 'Contact')
+    ));
+    const hero = E('div', 'id="home" class="hero"', E('div', 'class="container"',
+      E('div', 'class="hero-badge"', I('src="images/emblem.jpg" alt="Logo"') + E('span', '', 'Python &amp; Full Stack Developer')) +
+      E('h1', '', 'Vipin M') +
+      E('p', '', 'Building scalable web applications from database to interface—turning ideas into fast, clean, and reliable full-stack solutions.') +
+      E('div', 'class="hero-actions"',
+        E('a', 'href="#projects" class="btn"', 'Explore Projects') +
+        E('a', 'href="' + WA + '" target="_blank" rel="noopener" class="btn btn-glass"', 'WhatsApp Me')
+      )
+    ));
+
+    const skillPills = ['Python','Django','HTML5','CSS3','JavaScript','SQLite / MySQL','REST APIs','Responsive UI','Git &amp; GitHub']
+      .map(s => E('span', 'class="skill-pill"', s)).join('');
+
+    const about = E('div', 'id="about" class="sec-block"', E('div', 'class="container"',
+      E('h2', 'class="section-title"', 'About &amp; Skills') +
+      E('div', 'class="grid-2"',
+        E('div', 'class="tilt-card"', I('src="images/eyes.jpg" alt="Eyes"') + E('div', 'class="card-body"', E('div', '',
+          E('h3', '', 'Who I Am') +
+          E('p', '', 'I am Vipin M, a BSc Computer Science Graduate and Python Full Stack Developer. I specialize in architecting secure Django backends, relational databases, and responsive frontends.')
+        ))) +
+        E('div', 'id="skills" class="tilt-card"', E('div', 'class="card-body"', E('div', '',
+          E('h3', '', 'Tech Stack &amp; Tools') +
+          E('p', '', 'Core technologies I use to build end-to-end applications:') +
+          E('div', 'class="skills-wrap"', skillPills)
+        )))
+      )
+    ));
+
+    const eduCard = (badge, title, inst) => E('div', 'class="tilt-card"', E('div', 'class="card-body"', E('div', '',
+      E('span', 'class="edu-tag"', badge) +
+      E('h3', '', title) +
+      E('p', 'style="margin-bottom:0"', inst)
+    )));
+
+    const education = E('div', 'id="education" class="sec-block"', E('div', 'class="container"',
+      E('h2', 'class="section-title"', 'Education') +
+      E('div', 'class="grid-3"',
+        eduCard('Graduation', 'BSc Computer Science Graduate', 'College of Applied Science (IHRD), Mavelikkara') +
+        eduCard('Higher Secondary', 'Plus Two', 'GVHSS Chunakkara') +
+        eduCard('High School', 'SSLC', 'GVHSS Chunakkara')
+      )
+    ));
+
+    const card = (img, title, desc, tags, href, ltxt) => E('div', 'class="tilt-card"',
+      I('src="' + img + '" alt="' + title + '"') +
+      E('div', 'class="card-body"',
+        E('div', '', E('h3', '', title) + E('p', '', desc) + E('div', 'class="tag-row"', tags.map(x => E('span', 'class="mini-tag"', x)).join(''))) +
+        E('a', 'href="' + href + '" class="card-link"', ltxt)
+      )
+    );
+
+    const projects = E('div', 'id="projects" class="sec-block"', E('div', 'class="container"',
+      E('h2', 'class="section-title"', 'Featured Projects') +
+      E('div', 'class="grid-3"',
+        card('images/kinder.jpg', 'Kindergarten Management System', 'Web platform to streamline student admissions, attendance tracking, fee records, and parent-teacher updates.', ['Python','Django','SQLite'], '#contact', 'Request Demo &rarr;') +
+        card('images/spidy.jpg', 'Real Estate Management System', 'Full-stack property listing portal featuring search filters, agent dashboards, and buyer inquiry handling.', ['Python','Django','HTML/CSS'], '#contact', 'Request Demo &rarr;') +
+        card('images/emblem.jpg', 'Spidy Portfolio', 'Mobile-first Spider-Man themed responsive portfolio crafted with liquid-glass sliding navigation and dark-mode UI.', ['HTML5','CSS3','JavaScript'], '#home', 'Live Preview &rarr;')
+      )
+    ));
+
+    const badgeSvg = L+'svg viewBox="0 0 24 24"'+G+L+'path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"'+SL+G+L+SL+'svg'+G;
+
+    const certs = E('div', 'id="certs" class="sec-block"', E('div', 'class="container"',
+      E('h2', 'class="section-title"', 'Certificates') +
+      E('div', 'class="grid-2"',
+        E('div', 'class="cert-card"', E('div', 'class="cert-icon"', badgeSvg) + E('div', 'class="cert-info"', E('h3', '', 'BSc CS Graduate Certificate') + E('p', '', 'University of Kerala'))) +
+        E('div', 'class="cert-card"', E('div', 'class="cert-icon"', badgeSvg) + E('div', 'class="cert-info"', E('h3', '', 'ICGAIFE 3.0') + E('p', '', 'Online Participant Certificate')))
+      )
+    ));
+
+    const mailSvg = L+'svg viewBox="0 0 24 24"'+G+L+'path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"'+SL+G+L+SL+'svg'+G;
+    const waSvg = L+'svg viewBox="0 0 24 24"'+G+L+'path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.9 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"'+SL+G+L+SL+'svg'+G;
+    const callSvg = L+'svg viewBox="0 0 24 24"'+G+L+'path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"'+SL+G+L+SL+'svg'+G;
+
+    const footer = E('div', 'id="contact" class="footer-sec"', E('div', 'class="container footer-box"',
+      E('h2', '', 'Let’s Connect') +
+      E('p', '', 'Available for Python &amp; Full-Stack Developer roles, freelance builds, and collaborations.') +
+      E('div', 'class="icon-dock"',
+        E('a', 'href="mailto:venuvipin89@gmail.com" class="icon-btn primary" aria-label="Email"', mailSvg) +
+        E('a', 'href="' + WA + '" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp"', waSvg) +
+        E('a', 'href="tel:+916282904310" class="icon-btn" aria-label="Call"', callSvg)
+      ) +
+      E('div', 'class="copyright"', '&copy; 2026 Vipin M &bull; Python &amp; Full Stack Developer')
+    ));
+
+    document.getElementById('app').innerHTML = spideyCrawl + nav + hero + about + education + projects + certs + footer;
+
+    function slide(i, el) {
+      document.querySelectorAll('.dock-item').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('navGlider').style.transform = 'translateX(' + (i * 100) + '%)';
+    }
+</script>
+</body>
+</html>
